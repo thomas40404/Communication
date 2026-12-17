@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Charlier - ePortfolio</title>
+<style>
+:root{
+  --bg:#141414; --card:#262626; --card2:#1f1f1f; --line:#3a3a3a; --text:#f3f3f3; --muted:#b3b3b3;
+  --red:#e50914; --ok:#46d369; --bad:#ff6b63;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,h3{margin:0}
+p{margin:0 0 12px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:26px;padding:14px 4%;background:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0));transition:background .25s}
+.nav.solid{background:#141414}
+.logo{color:var(--red);font-weight:900;font-size:26px;letter-spacing:2px;text-transform:uppercase}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links button{all:unset;cursor:pointer;font-size:14px;color:#e5e5e5;padding:4px 0}
+.links button:hover{color:#b3b3b3}
+.links button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* billboard */
+.bill{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(120deg,#3d0a0d,#141414 70%)}
+.bill img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.bill::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,20,20,.95) 0%,rgba(20,20,20,.55) 45%,rgba(20,20,20,0) 75%)}
+.bill::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;background:linear-gradient(to top,var(--bg),rgba(20,20,20,0))}
+.bill .in{position:relative;z-index:2;padding:100px 4% 120px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.bill .txt{max-width:680px}
+.pf{position:relative;flex:none;width:clamp(210px,22vw,320px);aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:3px solid rgba(255,255,255,.9);background:#262626;box-shadow:0 14px 40px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center}
+.pf svg{width:55%;height:55%}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:10px}
+.bill h1{font-size:clamp(40px,7vw,80px);line-height:1;font-weight:800;margin-bottom:14px;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+.tagline{font-size:clamp(18px,2.2vw,26px);font-weight:600;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{border:1px solid #777;color:#ddd;border-radius:3px;padding:0 9px;font-size:13px;background:rgba(0,0,0,.35)}
+.lead{font-size:clamp(15px,1.4vw,18px);max-width:560px;margin-bottom:20px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:4px;padding:10px 26px;font-weight:700;font-size:17px;border:0;cursor:pointer}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:rgba(255,255,255,.75)}
+.btn.g{background:rgba(109,109,110,.7);color:#fff}.btn.g:hover{background:rgba(109,109,110,.45)}
+
+/* rows */
+.rows{position:relative;z-index:3;margin-top:-90px;padding-bottom:50px}
+.rowwrap{margin-bottom:34px;scroll-margin-top:70px}
+.rowwrap h2{font-size:clamp(17px,1.6vw,22px);font-weight:700;padding:0 4%;margin-bottom:10px}
+.rowbox{position:relative}
+.row{display:flex;gap:8px;overflow-x:auto;padding:14px 4% 30px;scroll-snap-type:x proximity;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.arrow{position:absolute;top:14px;bottom:30px;width:4%;min-width:34px;z-index:4;border:0;background:rgba(20,20,20,.6);color:#fff;font-size:28px;cursor:pointer;opacity:0;transition:opacity .2s}
+.arrow.l{left:0}.arrow.r{right:0}
+.rowbox:hover .arrow{opacity:1}
+.arrow:focus-visible{opacity:1}
+.tile{position:relative;flex:none;width:min(300px,62vw);aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));scroll-snap-align:start;transition:transform .2s,box-shadow .2s;display:block}
+.tile:hover,.tile:focus-visible{transform:scale(1.08);z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,0) 62%)}
+.tile .tt{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;font-weight:700;font-size:17px;line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.tile .ts{position:absolute;left:12px;top:10px;z-index:2;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(229,9,20,.9);border-radius:2px;padding:0 6px;font-weight:700}
+
+footer{padding:30px 4% 60px;color:var(--muted);font-size:13px;border-top:1px solid #222}
+
+/* modal */
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);overflow-y:auto;padding:30px 14px}
+.modal.on{display:block}
+.sheet{position:relative;max-width:900px;margin:0 auto;background:#181818;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.close{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;background:#181818;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;border:0}
+.close:hover{background:#333}
+.mhead{position:relative;aspect-ratio:16/7;min-height:200px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:flex-end}
+.mhead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhead::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#181818 2%,rgba(24,24,24,.2) 65%)}
+.mhead .mt{position:relative;z-index:2;padding:0 30px 20px}
+.mhead .sub{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:4px}
+.mhead h1{font-size:clamp(26px,4.4vw,42px);line-height:1.1;font-weight:800;margin-bottom:10px}
+.mbody{padding:8px 30px 34px}
+
+.card{background:var(--card);border-radius:6px;padding:14px 16px}
+.card h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red);flex:none}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ul.clean{margin:0 0 12px;padding-left:20px}
+ul.clean li{margin-bottom:5px}
+.bars{display:grid;gap:9px;margin:10px 0 4px}
+.bar2{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:14px}
+.bar2 .track{height:14px;background:#333;border-radius:2px;overflow:hidden}
+.bar2 .fill{height:100%;background:#777}
+.bar2.top .fill{background:var(--red)}
+.bar2 b{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{background:#16301f;color:#7fe0a0;border-radius:12px;padding:2px 11px;font-size:13px}
+.chip.no{background:#3a1b19;color:#ff9a93}
+.alert{border-left:4px solid var(--bad);background:var(--card);border-radius:0 6px 6px 0;padding:12px 16px}
+.alert h3{color:var(--bad);font-size:16px;margin-bottom:6px}
+.alert+.alert{margin-top:12px}
+.mail{background:var(--card);border-radius:6px;padding:16px 18px;height:100%}
+.mail.bad{border-top:4px solid var(--bad)}
+.mail.good{border-top:4px solid var(--ok)}
+.mail h3{margin-bottom:10px;font-size:16px}
+.mail p{font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:800;background:var(--red);color:#fff;border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.flow{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:8px;align-items:stretch}
+.flow .arr{display:flex;align-items:center;justify-content:center;color:var(--red);font-size:22px;font-weight:700}
+.note{color:var(--muted);font-size:13.5px;margin-top:14px}
+h3.sec{font-size:16px;margin:20px 0 6px}
+
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:6px 16px;padding:10px 4%;background:#141414}
+  .logo{font-size:21px}
+  .links{gap:14px;overflow-x:auto;flex-wrap:nowrap;width:100%}
+  .links button{white-space:nowrap}
+  .bill{min-height:78vh}
+  .bill .in{padding:110px 4% 100px;flex-direction:column;align-items:flex-start;gap:22px}
+  .pf{order:-1;width:140px}
+  .bill::before{background:linear-gradient(90deg,rgba(20,20,20,.92),rgba(20,20,20,.5))}
+  .arrow{display:none}
+  .flow{grid-template-columns:1fr}
+  .flow .arr{transform:rotate(90deg);height:22px}
+  .bar2{grid-template-columns:105px 1fr 30px}
+  .mbody{padding:8px 16px 28px}
+  .mhead .mt{padding:0 16px 16px}
+  .modal{padding:0}
+  .sheet{border-radius:0;min-height:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="Accueil">Thomas</a>
+  <nav class="links" aria-label="Navigation du portfolio">
+    <button data-go="top">Accueil</button>
+    <button data-go="row-apropos">À propos de moi</button>
+    <button data-go="row-carac">Ce qui me caractérise</button>
+    <button data-go="row-mails">Mes mails avant et après</button>
+    <button data-go="row-exp">Mes expériences et compétences</button>
+  </nav>
+</header>
+
+<section class="bill" id="top">
+  <img class="bg" src="src/banniere.jpg" alt="" onerror="this.remove()">
+  <div class="in">
+    <div class="txt">
+    <div class="kicker">ePortfolio</div>
+    <h1>Thomas Charlier</h1>
+    <p class="tagline">Je comprends d'abord, je construis ensuite.</p>
+    <div class="meta"><span class="pill">B3</span><span class="pill">Informatique</span><span class="pill">EPHEC</span><span class="pill">Jiu-jitsu</span><span class="pill">Cinéma</span></div>
+    <p class="lead">Hello, moi c'est Thomas, en B3 d'informatique à l'EPHEC. Bienvenue sur mon portfolio, tout est rangé par rangées, clique sur une tuile pour en savoir plus.</p>
+    <div class="btns">
+      <a class="btn w" href="#d-parcours">▶ Mon parcours</a>
+      <button class="btn g" data-go="row-exp">Mes expériences</button>
+    </div>
+    </div>
+    <div class="pf" aria-label="Ma photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8c8c8c" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      <img src="src/photo.JPG" alt="Photo de Thomas" onerror="this.remove()">
+    </div>
+  </div>
+</section>
+
+<main class="rows">
+
+  <div class="rowwrap" id="row-apropos">
+    <h2>À propos de moi</h2>
+    <div class="rowbox">
+      <button class="arrow l" aria-label="Défiler vers la gauche">‹</button>
+      <div class="row">
+        <a class="tile" style="--g1:#7a1d1d;--g2:#1a0a0a" href="#d-parcours"><img src="src/tuile-parcours.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">À propos</span><span class="tt">Mon parcours</span></a>
+        <a class="tile" style="--g1:#1f4e79;--g2:#0a1622" href="#d-interets"><img src="src/tuile-interets.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">À propos</span><span class="tt">Mes intérêts</span></a>
+        <a class="tile" style="--g1:#2a6b43;--g2:#0b1a11" href="#d-pourquoi"><img src="src/tuile-pourquoi-it.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">À propos</span><span class="tt">Pourquoi l'IT</span></a>
+        <a class="tile" style="--g1:#5b2a86;--g2:#150a20" href="#d-anime"><img src="src/tuile-anime.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">À propos</span><span class="tt">Ce qui m'anime</span></a>
+      </div>
+      <button class="arrow r" aria-label="Défiler vers la droite">›</button>
+    </div>
+  </div>
+
+  <div class="rowwrap" id="row-carac">
+    <h2>Ce qui me caractérise</h2>
+    <div class="rowbox">
+      <button class="arrow l" aria-label="Défiler vers la gauche">‹</button>
+      <div class="row">
+        <a class="tile" style="--g1:#8a5a00;--g2:#1f1400" href="#d-forces"><img src="src/tuile-forces.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Profil</span><span class="tt">Mes forces</span></a>
+        <a class="tile" style="--g1:#1f4e79;--g2:#0a1622" href="#d-motivations"><img src="src/tuile-motivations.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Profil</span><span class="tt">Mes motivations</span></a>
+        <a class="tile" style="--g1:#2a6b43;--g2:#0b1a11" href="#d-fonctionner"><img src="src/tuile-fonctionnement.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Profil</span><span class="tt">Ma façon de fonctionner</span></a>
+        <a class="tile" style="--g1:#7a1d3a;--g2:#1a0a10" href="#d-axes"><img src="src/tuile-axes.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Profil</span><span class="tt">Mes axes de développement</span></a>
+      </div>
+      <button class="arrow r" aria-label="Défiler vers la droite">›</button>
+    </div>
+  </div>
+
+  <div class="rowwrap" id="row-mails">
+    <h2>Mes mails avant et après</h2>
+    <div class="rowbox">
+      <div class="row">
+        <a class="tile" style="--g1:#2a6b43;--g2:#0b1a11" href="#d-mails"><img src="src/tuile-mails.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Mails</span><span class="tt">Comment je rédige mes mails</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rowwrap" id="row-exp">
+    <h2>Mes expériences et compétences</h2>
+    <div class="rowbox">
+      <div class="row">
+        <a class="tile" style="--g1:#7a1d1d;--g2:#1a0a0a" href="#d-jj"><img src="src/tuile-jiu-jitsu.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Expérience 1</span><span class="tt">Jiu-jitsu</span></a>
+        <a class="tile" style="--g1:#1f4e79;--g2:#0a1622" href="#d-stages"><img src="src/tuile-stages.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Expérience 2</span><span class="tt">Stages en éducation physique</span></a>
+        <a class="tile" style="--g1:#5b2a86;--g2:#150a20" href="#d-plex"><img src="src/tuile-plex.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ts">Expérience 3</span><span class="tt">Mon serveur Plex</span></a>
+      </div>
+    </div>
+  </div>
+
+</main>
+<footer>Thomas Charlier, B3 informatique, EPHEC</footer>
+
+<!-- MODALES -->
+<div class="modal" id="d-parcours" role="dialog" aria-modal="true" aria-labelledby="t-parcours"><div class="sheet" style="--g1:#7a1d1d;--g2:#1a0a0a">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-parcours.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-parcours">Mon parcours</h1><div class="meta"><span class="pill">Éducation physique</span><span class="pill">Informatique</span><span class="pill">Jiu-jitsu</span></div></div></div>
+  <div class="mbody"><div class="card"><p>Mon premier bachelier, c'était l'éducation physique, avec plein de stages. Mais le marché ne suivait pas, il n'y avait pas de boulot dans ce domaine. Ça tombait bien, j'avais une deuxième passion, l'informatique, donc j'ai enchaîné sur un second bachelier que je finis cette année.</p>
+  <p style="margin:0">À côté, je fais du jiu-jitsu, et je suis champion de Belgique, ceinture noire et président de club.</p></div></div>
+</div></div>
+
+<div class="modal" id="d-interets" role="dialog" aria-modal="true" aria-labelledby="t-interets"><div class="sheet" style="--g1:#1f4e79;--g2:#0a1622">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-interets.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-interets">Mes intérêts</h1><div class="meta"><span class="pill">Informatique</span><span class="pill">Domotique</span><span class="pill">Sport</span><span class="pill">Cinéma</span></div></div></div>
+  <div class="mbody"><div class="grid g3">
+    <div class="card"><h3>Bidouiller des PC et des serveurs</h3><p style="margin:0">Démonter, réparer, améliorer ou créer. Je peux passer des heures à monter un serveur juste pour tester quelque chose.</p></div>
+    <div class="card"><h3>La domotique</h3><p style="margin:0">Automatiser des choses chez moi et faire communiquer des appareils entre eux. Il y a toujours quelque chose à tester ou à améliorer.</p></div>
+    <div class="card"><h3>La course à pied</h3><p style="margin:0">Ça me vide la tête, ça me permet de me fixer des objectifs et de voir mes progrès au fil du temps.</p></div>
+    <div class="card"><h3>Le jiu-jitsu</h3><p style="margin:0">Mon sport depuis longtemps, avec une vraie fierté, la ceinture noire.</p></div>
+    <div class="card"><h3>Le cinéma</h3><p style="margin:0">J'adore regarder des films et des séries. C'est d'ailleurs ce qui m'a poussé à monter mon propre serveur Plex pour les avoir partout avec moi.</p></div>
+    <div class="card"><h3>Le bricolage</h3><p style="margin:0">Construire de mes mains, c'est le même plaisir que dans l'informatique.</p></div>
+    <div class="card"><h3>Le permis bateau</h3><p style="margin:0">Une fierté de plus, et le prochain objectif sera le permis avion.</p></div>
+  </div></div>
+</div></div>
+
+<div class="modal" id="d-pourquoi" role="dialog" aria-modal="true" aria-labelledby="t-pourquoi"><div class="sheet" style="--g1:#2a6b43;--g2:#0b1a11">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-pourquoi-it.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-pourquoi">Pourquoi l'IT</h1><div class="meta"><span class="pill">Passion</span><span class="pill">Nouveau départ</span></div></div></div>
+  <div class="mbody"><div class="card"><p style="margin:0">Dans l'éducation, il n'y avait pas de travail, et l'IT me faisait de l'œil depuis un moment. Je m'y suis vite retrouvé, entre démonter, installer, tester, dépanner, et voir que ça tourne.</p></div></div>
+</div></div>
+
+<div class="modal" id="d-anime" role="dialog" aria-modal="true" aria-labelledby="t-anime"><div class="sheet" style="--g1:#5b2a86;--g2:#150a20">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-anime.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-anime">Ce qui m'anime</h1><div class="meta"><span class="pill">Objectifs</span><span class="pill">Motivation</span></div></div></div>
+  <div class="mbody"><div class="grid g2">
+    <div class="card"><h3>Pour réussir</h3><ul class="clean" style="margin:0">
+      <li>Avoir des opportunités de prouver ce dont je suis capable</li>
+      <li>Avoir confiance en moi</li>
+      <li>Garder ma motivation d'apprendre</li>
+      <li>Rester en bonne santé et avoir du temps</li></ul></div>
+    <div class="card"><h3>Mes objectifs</h3><ul class="clean" style="margin:0">
+      <li>Passer mon permis avion</li>
+      <li>Vivre aisément</li>
+      <li>Construire de solides compétences, et pourquoi pas des certifications</li></ul></div>
+  </div></div>
+</div></div>
+
+<div class="modal" id="d-forces" role="dialog" aria-modal="true" aria-labelledby="t-forces"><div class="sheet" style="--g1:#8a5a00;--g2:#1f1400">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-forces.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-forces">Mes forces</h1><div class="meta"><span class="pill">Adulte</span><span class="pill">Vert-Rouge</span></div></div></div>
+  <div class="mbody">
+    <div class="grid g3">
+      <div class="card"><h3>Je reste factuel</h3><p style="margin:0">Mon profil Adulte arrive en tête, je me base sur les faits et je prends le temps de réfléchir avant d'agir.</p></div>
+      <div class="card"><h3>Calme mais déterminé</h3><p style="margin:0">En DISC je suis Vert-Rouge. Je suis posé, fiable et à l'écoute, mais quand un projet me tient à cœur, je le mène jusqu'au bout.</p></div>
+      <div class="card"><h3>Je cherche des solutions</h3><p style="margin:0">Face à un problème, je préfère trouver une solution plutôt que me plaindre. Et avec de bons arguments, je sais admettre que je me suis trompé.</p></div>
+    </div>
+    <h3 class="sec">Mon profil d'analyse transactionnelle</h3>
+    <div class="bars" role="img" aria-label="Adulte 44, Enfant rebelle 36, Enfant libre 24, Parent normatif 22, Parent nourricier 20, Enfant soumis 18">
+      <div class="bar2 top"><span>Adulte</span><div class="track"><div class="fill" style="width:88%"></div></div><b>44</b></div>
+      <div class="bar2"><span>Enfant rebelle</span><div class="track"><div class="fill" style="width:72%"></div></div><b>36</b></div>
+      <div class="bar2"><span>Enfant libre</span><div class="track"><div class="fill" style="width:48%"></div></div><b>24</b></div>
+      <div class="bar2"><span>Parent normatif</span><div class="track"><div class="fill" style="width:44%"></div></div><b>22</b></div>
+      <div class="bar2"><span>Parent nourricier</span><div class="track"><div class="fill" style="width:40%"></div></div><b>20</b></div>
+      <div class="bar2"><span>Enfant soumis</span><div class="track"><div class="fill" style="width:36%"></div></div><b>18</b></div>
+    </div>
+    <h3 class="sec">Les mots qui me correspondent</h3>
+    <div class="chips">
+      <span class="chip">Calme</span><span class="chip">Fiable</span><span class="chip">Déterminé</span><span class="chip">Analytique</span><span class="chip">Patient</span><span class="chip">Loyal</span><span class="chip">Adaptable</span><span class="chip">Cohérent</span><span class="chip">Courageux</span><span class="chip">Factuel</span><span class="chip">Prudent</span><span class="chip">Précis</span><span class="chip">Optimiste</span><span class="chip">Bienveillant</span>
+    </div>
+    <h3 class="sec" style="margin-top:6px">Les mots qui ne me correspondent pas</h3>
+    <div class="chips"><span class="chip no">Persuasif</span><span class="chip no">Plein de tact</span><span class="chip no">Influent</span></div>
+  </div>
+</div></div>
+
+<div class="modal" id="d-motivations" role="dialog" aria-modal="true" aria-labelledby="t-motivations"><div class="sheet" style="--g1:#1f4e79;--g2:#0a1622">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-motivations.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-motivations">Mes motivations</h1><div class="meta"><span class="pill">Objectif</span><span class="pill">Résultat</span><span class="pill">Autonomie</span></div></div></div>
+  <div class="mbody"><div class="grid g3">
+    <div class="card"><h3>Un objectif clair</h3><p style="margin:0">Dans le sport comme dans mes projets, j'aime avoir un but et tout faire pour l'atteindre.</p></div>
+    <div class="card"><h3>Voir le résultat</h3><p style="margin:0">J'aime les projets où je vois directement ce que mes efforts donnent.</p></div>
+    <div class="card"><h3>Chercher par moi-même</h3><p style="margin:0">J'aime comprendre comment les choses fonctionnent, tester, et trouver pourquoi quelque chose ne marche pas comme prévu.</p></div>
+  </div></div>
+</div></div>
+
+<div class="modal" id="d-fonctionner" role="dialog" aria-modal="true" aria-labelledby="t-fonctionner"><div class="sheet" style="--g1:#2a6b43;--g2:#0b1a11">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-fonctionnement.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-fonctionner">Ma façon de fonctionner</h1><div class="meta"><span class="pill">Analyse transactionnelle</span><span class="pill">Karpman</span><span class="pill">Écoute</span></div></div></div>
+  <div class="mbody"><div class="grid g2">
+    <div class="card"><h3>Mon côté adulte</h3><p style="margin:0">Je me base sur les faits, j'essaie d'être cohérent avec moi-même et je cherche des solutions plutôt que de m'apitoyer.</p></div>
+    <div class="card"><h3>Mon côté enfant</h3><p style="margin:0">Le test montre un Enfant rebelle en deuxième position, et je suis d'accord. Derrière l'adulte, j'aime aussi m'amuser, mais ces moments doivent rester bien définis.</p></div>
+    <div class="card"><h3>Quand j'écoute</h3><p style="margin:0">Avec quelqu'un de passionné, je me passionne aussi et je retiens un maximum. Avec des choses négatives, j'ai beaucoup plus de mal à écouter correctement. Et si l'autre ne prend pas l'exercice au sérieux, mon intérêt baisse vite.</p></div>
+    <div class="card"><h3>Dans le triangle de Karpman</h3><p style="margin:0">Mon rôle spontané, c'est Sauveur et parfois Persécuteur. Je prends tout en charge, jusqu'au moment où j'en ai marre. Ça arrive dans ma vie perso et en travail de groupe, quand je me laisse attirer dans le rôle que l'autre me donne. Ensuite, mon côté Adulte m'aide à en sortir et à discuter calmement.</p></div>
+  </div></div>
+</div></div>
+
+<div class="modal" id="d-axes" role="dialog" aria-modal="true" aria-labelledby="t-axes"><div class="sheet" style="--g1:#7a1d3a;--g2:#1a0a10">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-axes.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-axes">Mes axes de développement</h1><div class="meta"><span class="pill">OSBD</span><span class="pill">Besoins</span><span class="pill">Communication</span></div></div></div>
+  <div class="mbody">
+    <div class="alert"><h3>Exprimer mes besoins</h3><p style="margin:0">Avec la méthode OSBD, je fais du OSD. J'observe, je dis ce que je ressens, je fais une demande, mais j'oublie le B de Besoin. Je me retiens aussi souvent de dire ce que je pense pour garder la paix.</p></div>
+    <div class="alert"><h3>Sortir du triangle</h3><p style="margin:0">Mon objectif, c'est de reconnaître plus vite quand je glisse vers le rôle de Sauveur, et de parler de mes besoins avant d'arriver au ras-le-bol.</p></div>
+    <div class="alert"><h3>Écouter même quand c'est négatif</h3><p style="margin:0">Je veux rester attentif quand l'autre me parle de choses négatives, au lieu de décrocher.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Mon plan concret</h3><p style="margin:0">Avant de répondre dans une situation qui me dérange, je prends un moment pour écrire en une phrase ce dont j'ai besoin. Ensuite je le dis simplement, avec une demande claire.</p></div>
+  </div>
+</div></div>
+
+<div class="modal" id="d-mails" role="dialog" aria-modal="true" aria-labelledby="t-mails"><div class="sheet" style="--g1:#2a6b43;--g2:#0b1a11">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-mails.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Mes mails avant et après</div><h1 id="t-mails">Comment je rédige mes mails</h1><div class="meta"><span class="pill">OSBD</span><span class="pill">Avant</span><span class="pill">Après</span></div></div></div>
+  <div class="mbody">
+    <p>La situation, il est 17 h 30, je finis à 18 h, et mon patron me demande de rester plus tard alors que je dois partir avec des amis. Ce n'est pas la première fois.</p>
+    <div class="grid g2">
+      <div class="mail bad">
+        <h3>Avant</h3>
+        <p>Bonjour, malheureusement pour cette fois-ci cela sera compliqué, j'ai une obligation à x heure mais d'ici là je ferais de mon mieux à ce sujet.</p>
+        <ul class="clean">
+          <li>L'heure n'est même pas remplie</li>
+          <li>« Une obligation », c'est vague</li>
+          <li>Je ne dis pas que ça me dérange que ce soit récurrent</li>
+          <li>Je ne propose rien de clair</li>
+        </ul>
+      </div>
+      <div class="mail good">
+        <h3>Après, avec la méthode OSBD</h3>
+        <p>Bonjour,</p>
+        <p>Il est 17 h 30 et vous me demandez de rester après 18 h.<span class="tag">O</span> Ce soir j'ai un engagement prévu de longue date, et ce n'est pas la première fois que je suis sollicité en fin de journée.<span class="tag">O</span> Je suis ennuyé de devoir refuser.<span class="tag">S</span> J'ai besoin de pouvoir compter sur mes horaires pour concilier travail et vie privée.<span class="tag">B</span> Je peux rester jusqu'à 18 h 15 pour boucler ce que j'ai en cours. Pour les prochaines fois, pourriez-vous me prévenir la veille ?<span class="tag">D</span></p>
+        <p style="margin:0">Cordialement,<br>Thomas</p>
+      </div>
+    </div>
+    <p class="note">O pour Observation, S pour Sentiment, B pour Besoin, D pour Demande. Le B, c'est celui que j'oubliais avant.</p>
+  </div>
+</div></div>
+
+<div class="modal" id="d-jj" role="dialog" aria-modal="true" aria-labelledby="t-jj"><div class="sheet" style="--g1:#7a1d1d;--g2:#1a0a0a">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-jiu-jitsu.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Expérience 1</div><h1 id="t-jj">Jiu-jitsu</h1><div class="meta"><span class="pill">Champion de Belgique</span><span class="pill">Ceinture noire</span><span class="pill">Président de club</span></div></div></div>
+  <div class="mbody"><div class="flow">
+    <div class="card"><h3>Expérience</h3><p style="margin:0">Je suis devenu champion de Belgique de jiu-jitsu, et aujourd'hui ceinture noire et président de club. Un moment dont je suis particulièrement fier.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><h3>Apprentissage</h3><p style="margin:0">Le plus dur, c'était la pression des combats et rester concentré jusqu'au bout. Ce qui m'a fait réussir, ce sont les nombreuses heures d'entraînement, la régularité et l'envie de progresser.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><h3>Compétence</h3><p style="margin:0">Gérer la pression, rester concentré et tenir dans la durée grâce à la discipline.</p></div>
+  </div></div>
+</div></div>
+
+<div class="modal" id="d-stages" role="dialog" aria-modal="true" aria-labelledby="t-stages"><div class="sheet" style="--g1:#1f4e79;--g2:#0a1622">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-stages.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Expérience 2</div><h1 id="t-stages">Stages en éducation physique</h1><div class="meta"><span class="pill">Bachelier</span><span class="pill">ADEPS</span><span class="pill">Enfants</span></div></div></div>
+  <div class="mbody"><div class="flow">
+    <div class="card"><h3>Expérience</h3><p style="margin:0">J'ai fait plusieurs stages pendant mon bachelier, et je continue avec des stages d'été à l'ADEPS. Je m'occupais de tout, je montais le cours, je le donnais, et je gérais l'espace et les enfants.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><h3>Apprentissage</h3><p style="margin:0">Ce que je préfère, c'est le contact. J'ai aussi vu que ça demande de la patience et de la régularité.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><h3>Compétence</h3><p style="margin:0">Animer un groupe et organiser une séance de A à Z.</p></div>
+  </div></div>
+</div></div>
+
+<div class="modal" id="d-plex" role="dialog" aria-modal="true" aria-labelledby="t-plex"><div class="sheet" style="--g1:#5b2a86;--g2:#150a20">
+  <a class="close" href="#fermer" aria-label="Fermer">×</a>
+  <div class="mhead"><img src="src/tuile-plex.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Expérience 3</div><h1 id="t-plex">Mon serveur Plex</h1><div class="meta"><span class="pill">Hobby</span><span class="pill">Serveur</span><span class="pill">Autonomie</span></div></div></div>
+  <div class="mbody"><div class="flow">
+    <div class="card"><h3>Expérience</h3><p style="margin:0">J'ai créé mon propre serveur Plex pour regarder mes films et séries où que je sois. Il a fallu installer, configurer et faire fonctionner tout le système correctement.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><h3>Apprentissage</h3><p style="margin:0">J'aime chercher par moi-même, tester des choses et trouver une solution quand quelque chose ne fonctionne pas.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><h3>Compétence</h3><p style="margin:0">Autonomie technique, installation et dépannage de services.</p></div>
+  </div></div>
+</div></div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var modals=[].slice.call(document.querySelectorAll('.modal'));
+  var last=null;
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.dataset.go,el=document.getElementById(id);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  document.querySelectorAll('.rowbox').forEach(function(box){
+    var row=box.querySelector('.row');
+    box.querySelectorAll('.arrow').forEach(function(a){
+      a.addEventListener('click',function(){
+        row.scrollBy({left:(a.classList.contains('l')?-1:1)*row.clientWidth*0.8,behavior:'smooth'});
+      });
+    });
+  });
+  document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){last=t})});
+
+  function route(){
+    var h=(location.hash||'').slice(1),open=null;
+    modals.forEach(function(m){var on=m.id===h;m.classList.toggle('on',on);if(on)open=m});
+    document.body.classList.toggle('lock',!!open);
+    if(open){open.scrollTop=0;var c=open.querySelector('.close');if(c)c.focus({preventScroll:true})}
+    else if(last){last.focus({preventScroll:true});last=null}
+  }
+  window.addEventListener('hashchange',route);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('.modal.on'))location.hash='#fermer'});
+  modals.forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)location.hash='#fermer'})});
+  route();
+})();
+</script>
+</body>
+</html>
