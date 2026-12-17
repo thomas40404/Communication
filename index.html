@@ -70,9 +70,9 @@ p{margin:0 0 12px}
 footer{padding:30px 4% 60px;color:var(--muted);font-size:13px;border-top:1px solid #222}
 
 /* modal */
-.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);overflow-y:auto;padding:0 14px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);overflow-y:auto;padding:24px 14px}
 .modal.on{display:block}
-.sheet{position:relative;max-width:900px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#181818;border-radius:0;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.sheet{position:relative;max-width:900px;margin:0 auto;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px);background:#181818;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.8)}
 .close{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;background:#181818;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;border:0}
 .close:hover{background:#333}
 .mhead{position:relative;aspect-ratio:16/7;min-height:200px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:flex-end}
@@ -113,6 +113,7 @@ ul.clean li{margin-bottom:5px}
 .flow .arr{display:flex;align-items:center;justify-content:center;color:var(--red);font-size:22px;font-weight:700}
 .note{color:var(--muted);font-size:13.5px;margin-top:14px}
 h3.sec{font-size:16px;margin:20px 0 6px}
+strong{font-weight:800;color:#fff}
 
 @media (max-width:760px){
   .nav{flex-wrap:wrap;gap:6px 16px;padding:10px 4%;background:#141414}
@@ -129,8 +130,8 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   .bar2{grid-template-columns:105px 1fr 30px}
   .mbody{padding:8px 16px 28px}
   .mhead .mt{padding:0 16px 16px}
-  .modal{padding:0}
-  .sheet{border-radius:0;min-height:100%}
+  .modal{padding:12px 8px}
+  .sheet{min-height:calc(100dvh - 24px)}
 }
 </style>
 </head>
@@ -225,28 +226,28 @@ h3.sec{font-size:16px;margin:20px 0 6px}
 <div class="modal" id="d-parcours" role="dialog" aria-modal="true" aria-labelledby="t-parcours"><div class="sheet" style="--g1:#7a1d1d;--g2:#1a0a0a">
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-parcours.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-parcours">Mon parcours</h1><div class="meta"><span class="pill">Éducation physique</span><span class="pill">Informatique</span><span class="pill">Jiu-jitsu</span></div></div></div>
-  <div class="mbody"><div class="card"><p>Mon premier bachelier, c'était l'éducation physique, avec plein de stages. Mais le marché ne suivait pas, il n'y avait pas de boulot dans ce domaine. Ça tombait bien, j'avais une deuxième passion, l'informatique, donc j'ai enchaîné sur un second bachelier que je finis cette année.</p>
-  <p style="margin:0">À côté, je fais du jiu-jitsu, et je suis champion de Belgique, ceinture noire et président de club.</p></div></div>
+  <div class="mbody"><div class="card"><p>Mon premier bachelier, c'était l'éducation physique, avec plein de stages. Mais le marché ne suivait pas, il n'y avait <strong>pas de boulot</strong> dans ce domaine. Ça tombait bien, j'avais une deuxième passion, l'informatique, donc j'ai enchaîné sur un <strong>second bachelier</strong> que je finis cette année.</p>
+  <p style="margin:0">À côté, je fais du jiu-jitsu, et je suis <strong>champion de Belgique</strong>, ceinture noire et président de club.</p></div></div>
 </div></div>
 
 <div class="modal" id="d-interets" role="dialog" aria-modal="true" aria-labelledby="t-interets"><div class="sheet" style="--g1:#1f4e79;--g2:#0a1622">
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-interets.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-interets">Mes intérêts</h1><div class="meta"><span class="pill">Informatique</span><span class="pill">Domotique</span><span class="pill">Sport</span><span class="pill">Cinéma</span></div></div></div>
   <div class="mbody"><div class="grid g3">
-    <div class="card"><h3>Bidouiller des PC et des serveurs</h3><p style="margin:0">Démonter, réparer, améliorer ou créer. Je peux passer des heures à monter un serveur juste pour tester quelque chose.</p></div>
-    <div class="card"><h3>La domotique</h3><p style="margin:0">Automatiser des choses chez moi et faire communiquer des appareils entre eux. Il y a toujours quelque chose à tester ou à améliorer.</p></div>
-    <div class="card"><h3>La course à pied</h3><p style="margin:0">Ça me vide la tête, ça me permet de me fixer des objectifs et de voir mes progrès au fil du temps.</p></div>
-    <div class="card"><h3>Le jiu-jitsu</h3><p style="margin:0">Mon sport depuis longtemps, avec une vraie fierté, la ceinture noire.</p></div>
-    <div class="card"><h3>Le cinéma</h3><p style="margin:0">J'adore regarder des films et des séries. C'est d'ailleurs ce qui m'a poussé à monter mon propre serveur Plex pour les avoir partout avec moi.</p></div>
-    <div class="card"><h3>Le bricolage</h3><p style="margin:0">Construire de mes mains, c'est le même plaisir que dans l'informatique.</p></div>
-    <div class="card"><h3>Le permis bateau</h3><p style="margin:0">Une fierté de plus, et le prochain objectif sera le permis avion.</p></div>
+    <div class="card"><h3>Bidouiller des PC et des serveurs</h3><p style="margin:0"><strong>Démonter, réparer, améliorer ou créer</strong>. Je peux passer des heures à monter un serveur juste pour tester quelque chose.</p></div>
+    <div class="card"><h3>La domotique</h3><p style="margin:0"><strong>Automatiser des choses</strong> chez moi et faire communiquer des appareils entre eux. Il y a toujours quelque chose à tester ou à améliorer.</p></div>
+    <div class="card"><h3>La course à pied</h3><p style="margin:0">Ça me vide la tête, ça me permet de <strong>me fixer des objectifs</strong> et de voir mes progrès au fil du temps.</p></div>
+    <div class="card"><h3>Le jiu-jitsu</h3><p style="margin:0">Mon sport depuis longtemps, avec une vraie fierté, la <strong>ceinture noire</strong>.</p></div>
+    <div class="card"><h3>Le cinéma</h3><p style="margin:0">J'adore regarder des films et des séries. C'est d'ailleurs ce qui m'a poussé à monter <strong>mon propre serveur Plex</strong> pour les avoir partout avec moi.</p></div>
+    <div class="card"><h3>Le bricolage</h3><p style="margin:0"><strong>Construire de mes mains</strong>, c'est le même plaisir que dans l'informatique.</p></div>
+    <div class="card"><h3>Le permis bateau</h3><p style="margin:0">Une fierté de plus, et le prochain objectif sera le <strong>permis avion</strong>.</p></div>
   </div></div>
 </div></div>
 
 <div class="modal" id="d-pourquoi" role="dialog" aria-modal="true" aria-labelledby="t-pourquoi"><div class="sheet" style="--g1:#2a6b43;--g2:#0b1a11">
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-pourquoi-it.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">À propos de moi</div><h1 id="t-pourquoi">Pourquoi l'IT</h1><div class="meta"><span class="pill">Passion</span><span class="pill">Nouveau départ</span></div></div></div>
-  <div class="mbody"><div class="card"><p style="margin:0">Dans l'éducation, il n'y avait pas de travail, et l'IT me faisait de l'œil depuis un moment. Je m'y suis vite retrouvé, entre démonter, installer, tester, dépanner, et voir que ça tourne.</p></div></div>
+  <div class="mbody"><div class="card"><p style="margin:0">Dans l'éducation, il n'y avait <strong>pas de travail</strong>, et <strong>l'IT me faisait de l'œil</strong> depuis un moment. Je m'y suis vite retrouvé, entre démonter, installer, tester, dépanner, et voir que ça tourne.</p></div></div>
 </div></div>
 
 <div class="modal" id="d-anime" role="dialog" aria-modal="true" aria-labelledby="t-anime"><div class="sheet" style="--g1:#5b2a86;--g2:#150a20">
@@ -259,8 +260,8 @@ h3.sec{font-size:16px;margin:20px 0 6px}
       <li>Garder ma motivation d'apprendre</li>
       <li>Rester en bonne santé et avoir du temps</li></ul></div>
     <div class="card"><h3>Mes objectifs</h3><ul class="clean" style="margin:0">
-      <li>Passer mon permis avion</li>
-      <li>Vivre aisément</li>
+      <li>Passer mon <strong>permis avion</strong></li>
+      <li><strong>Vivre aisément</strong></li>
       <li>Construire de solides compétences, et pourquoi pas des certifications</li></ul></div>
   </div></div>
 </div></div>
@@ -270,9 +271,9 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <div class="mhead"><img src="src/tuile-forces.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-forces">Mes forces</h1><div class="meta"><span class="pill">Adulte</span><span class="pill">Vert-Rouge</span></div></div></div>
   <div class="mbody">
     <div class="grid g3">
-      <div class="card"><h3>Je reste factuel</h3><p style="margin:0">Mon profil Adulte arrive en tête, je me base sur les faits et je prends le temps de réfléchir avant d'agir.</p></div>
-      <div class="card"><h3>Calme mais déterminé</h3><p style="margin:0">En DISC je suis Vert-Rouge. Je suis posé, fiable et à l'écoute, mais quand un projet me tient à cœur, je le mène jusqu'au bout.</p></div>
-      <div class="card"><h3>Je cherche des solutions</h3><p style="margin:0">Face à un problème, je préfère trouver une solution plutôt que me plaindre. Et avec de bons arguments, je sais admettre que je me suis trompé.</p></div>
+      <div class="card"><h3>Je reste factuel</h3><p style="margin:0">Mon profil Adulte arrive en tête, je me <strong>base sur les faits</strong> et je prends le temps de réfléchir avant d'agir.</p></div>
+      <div class="card"><h3>Calme mais déterminé</h3><p style="margin:0">En DISC je suis Vert-Rouge. Je suis <strong>posé, fiable et à l'écoute</strong>, mais quand un projet me tient à cœur, je le mène jusqu'au bout.</p></div>
+      <div class="card"><h3>Je cherche des solutions</h3><p style="margin:0">Face à un problème, je préfère <strong>trouver une solution</strong> plutôt que me plaindre. Et avec de bons arguments, je sais admettre que je me suis trompé.</p></div>
     </div>
     <h3 class="sec">Mon profil d'analyse transactionnelle</h3>
     <div class="bars" role="img" aria-label="Adulte 44, Enfant rebelle 36, Enfant libre 24, Parent normatif 22, Parent nourricier 20, Enfant soumis 18">
@@ -296,9 +297,9 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-motivations.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-motivations">Mes motivations</h1><div class="meta"><span class="pill">Objectif</span><span class="pill">Résultat</span><span class="pill">Autonomie</span></div></div></div>
   <div class="mbody"><div class="grid g3">
-    <div class="card"><h3>Un objectif clair</h3><p style="margin:0">Dans le sport comme dans mes projets, j'aime avoir un but et tout faire pour l'atteindre.</p></div>
-    <div class="card"><h3>Voir le résultat</h3><p style="margin:0">J'aime les projets où je vois directement ce que mes efforts donnent.</p></div>
-    <div class="card"><h3>Chercher par moi-même</h3><p style="margin:0">J'aime comprendre comment les choses fonctionnent, tester, et trouver pourquoi quelque chose ne marche pas comme prévu.</p></div>
+    <div class="card"><h3>Un objectif clair</h3><p style="margin:0">Dans le sport comme dans mes projets, j'aime avoir un but et <strong>tout faire pour l'atteindre</strong>.</p></div>
+    <div class="card"><h3>Voir le résultat</h3><p style="margin:0">J'aime les projets où je vois <strong>directement ce que mes efforts donnent</strong>.</p></div>
+    <div class="card"><h3>Chercher par moi-même</h3><p style="margin:0">J'aime <strong>comprendre comment les choses fonctionnent</strong>, tester, et trouver pourquoi quelque chose ne marche pas comme prévu.</p></div>
   </div></div>
 </div></div>
 
@@ -306,10 +307,10 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-fonctionnement.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-fonctionner">Ma façon de fonctionner</h1><div class="meta"><span class="pill">Analyse transactionnelle</span><span class="pill">Karpman</span><span class="pill">Écoute</span></div></div></div>
   <div class="mbody"><div class="grid g2">
-    <div class="card"><h3>Mon côté adulte</h3><p style="margin:0">Je me base sur les faits, j'essaie d'être cohérent avec moi-même et je cherche des solutions plutôt que de m'apitoyer.</p></div>
-    <div class="card"><h3>Mon côté enfant</h3><p style="margin:0">Le test montre un Enfant rebelle en deuxième position, et je suis d'accord. Derrière l'adulte, j'aime aussi m'amuser, mais ces moments doivent rester bien définis.</p></div>
-    <div class="card"><h3>Quand j'écoute</h3><p style="margin:0">Avec quelqu'un de passionné, je me passionne aussi et je retiens un maximum. Avec des choses négatives, j'ai beaucoup plus de mal à écouter correctement. Et si l'autre ne prend pas l'exercice au sérieux, mon intérêt baisse vite.</p></div>
-    <div class="card"><h3>Dans le triangle de Karpman</h3><p style="margin:0">Mon rôle spontané, c'est Sauveur et parfois Persécuteur. Je prends tout en charge, jusqu'au moment où j'en ai marre. Ça arrive dans ma vie perso et en travail de groupe, quand je me laisse attirer dans le rôle que l'autre me donne. Ensuite, mon côté Adulte m'aide à en sortir et à discuter calmement.</p></div>
+    <div class="card"><h3>Mon côté adulte</h3><p style="margin:0">Je me <strong>base sur les faits</strong>, j'essaie d'être cohérent avec moi-même et je cherche des solutions plutôt que de m'apitoyer.</p></div>
+    <div class="card"><h3>Mon côté enfant</h3><p style="margin:0">Le test montre <strong>un Enfant rebelle en deuxième position</strong>, et je suis d'accord. Derrière l'adulte, j'aime aussi m'amuser, mais ces moments doivent rester bien définis.</p></div>
+    <div class="card"><h3>Quand j'écoute</h3><p style="margin:0">Avec quelqu'un de passionné, je me passionne aussi et je <strong>retiens un maximum</strong>. Avec des choses négatives, j'ai <strong>beaucoup plus de mal à écouter</strong> correctement. Et si l'autre ne prend pas l'exercice au sérieux, mon intérêt baisse vite.</p></div>
+    <div class="card"><h3>Dans le triangle de Karpman</h3><p style="margin:0">Mon rôle spontané, c'est <strong>Sauveur et parfois Persécuteur</strong>. Je prends tout en charge, jusqu'au moment où j'en ai marre. Ça arrive dans ma vie perso et en travail de groupe, quand je me laisse attirer dans le rôle que l'autre me donne. Ensuite, mon côté Adulte m'aide à en sortir et à discuter calmement.</p></div>
   </div></div>
 </div></div>
 
@@ -317,10 +318,10 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-axes.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Ce qui me caractérise</div><h1 id="t-axes">Mes axes de développement</h1><div class="meta"><span class="pill">OSBD</span><span class="pill">Besoins</span><span class="pill">Communication</span></div></div></div>
   <div class="mbody">
-    <div class="alert"><h3>Exprimer mes besoins</h3><p style="margin:0">Avec la méthode OSBD, je fais du OSD. J'observe, je dis ce que je ressens, je fais une demande, mais j'oublie le B de Besoin. Je me retiens aussi souvent de dire ce que je pense pour garder la paix.</p></div>
-    <div class="alert"><h3>Sortir du triangle</h3><p style="margin:0">Mon objectif, c'est de reconnaître plus vite quand je glisse vers le rôle de Sauveur, et de parler de mes besoins avant d'arriver au ras-le-bol.</p></div>
-    <div class="alert"><h3>Écouter même quand c'est négatif</h3><p style="margin:0">Je veux rester attentif quand l'autre me parle de choses négatives, au lieu de décrocher.</p></div>
-    <div class="card" style="margin-top:14px"><h3>Mon plan concret</h3><p style="margin:0">Avant de répondre dans une situation qui me dérange, je prends un moment pour écrire en une phrase ce dont j'ai besoin. Ensuite je le dis simplement, avec une demande claire.</p></div>
+    <div class="alert"><h3>Exprimer mes besoins</h3><p style="margin:0">Avec la méthode OSBD, <strong>je fais du OSD</strong>. J'observe, je dis ce que je ressens, je fais une demande, mais j'oublie le B de Besoin. Je me retiens aussi souvent de dire ce que je pense pour garder la paix.</p></div>
+    <div class="alert"><h3>Sortir du triangle</h3><p style="margin:0">Mon objectif, c'est de reconnaître plus vite quand je glisse vers le <strong>rôle de Sauveur</strong>, et de parler de mes besoins avant d'arriver au ras-le-bol.</p></div>
+    <div class="alert"><h3>Écouter même quand c'est négatif</h3><p style="margin:0">Je veux <strong>rester attentif</strong> quand l'autre me parle de choses négatives, au lieu de décrocher.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Mon plan concret</h3><p style="margin:0">Avant de répondre dans une situation qui me dérange, je prends un moment pour <strong>écrire en une phrase ce dont j'ai besoin</strong>. Ensuite je le dis simplement, avec une demande claire.</p></div>
   </div>
 </div></div>
 
@@ -354,11 +355,11 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-jiu-jitsu.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Expérience 1</div><h1 id="t-jj">Jiu-jitsu</h1><div class="meta"><span class="pill">Champion de Belgique</span><span class="pill">Ceinture noire</span><span class="pill">Président de club</span></div></div></div>
   <div class="mbody"><div class="flow">
-    <div class="card"><h3>Expérience</h3><p style="margin:0">Je suis devenu champion de Belgique de jiu-jitsu, et aujourd'hui ceinture noire et président de club. Un moment dont je suis particulièrement fier.</p></div>
+    <div class="card"><h3>Expérience</h3><p style="margin:0">Je suis devenu <strong>champion de Belgique</strong> de jiu-jitsu, et aujourd'hui ceinture noire et président de club. Un moment dont je suis particulièrement fier.</p></div>
     <div class="arr">→</div>
-    <div class="card"><h3>Apprentissage</h3><p style="margin:0">Le plus dur, c'était la pression des combats et rester concentré jusqu'au bout. Ce qui m'a fait réussir, ce sont les nombreuses heures d'entraînement, la régularité et l'envie de progresser.</p></div>
+    <div class="card"><h3>Apprentissage</h3><p style="margin:0">Le plus dur, c'était la <strong>pression des combats</strong> et rester concentré jusqu'au bout. Ce qui m'a fait réussir, ce sont les nombreuses heures d'entraînement, la régularité et l'envie de progresser.</p></div>
     <div class="arr">→</div>
-    <div class="card"><h3>Compétence</h3><p style="margin:0">Gérer la pression, rester concentré et tenir dans la durée grâce à la discipline.</p></div>
+    <div class="card"><h3>Compétence</h3><p style="margin:0"><strong>Gérer la pression</strong>, rester concentré et tenir dans la durée grâce à la discipline.</p></div>
   </div></div>
 </div></div>
 
@@ -366,11 +367,11 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-stages.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Expérience 2</div><h1 id="t-stages">Stages en éducation physique</h1><div class="meta"><span class="pill">Bachelier</span><span class="pill">ADEPS</span><span class="pill">Enfants</span></div></div></div>
   <div class="mbody"><div class="flow">
-    <div class="card"><h3>Expérience</h3><p style="margin:0">J'ai fait plusieurs stages pendant mon bachelier, et je continue avec des stages d'été à l'ADEPS. Je m'occupais de tout, je montais le cours, je le donnais, et je gérais l'espace et les enfants.</p></div>
+    <div class="card"><h3>Expérience</h3><p style="margin:0">J'ai fait plusieurs stages pendant mon bachelier, et je continue avec des <strong>stages d'été à l'ADEPS</strong>. Je m'occupais de tout, je montais le cours, je le donnais, et je gérais l'espace et les enfants.</p></div>
     <div class="arr">→</div>
-    <div class="card"><h3>Apprentissage</h3><p style="margin:0">Ce que je préfère, c'est le contact. J'ai aussi vu que ça demande de la patience et de la régularité.</p></div>
+    <div class="card"><h3>Apprentissage</h3><p style="margin:0">Ce que je préfère, c'est <strong>le contact</strong>. J'ai aussi vu que ça demande de la patience et de la régularité.</p></div>
     <div class="arr">→</div>
-    <div class="card"><h3>Compétence</h3><p style="margin:0">Animer un groupe et organiser une séance de A à Z.</p></div>
+    <div class="card"><h3>Compétence</h3><p style="margin:0"><strong>Animer un groupe</strong> et organiser une séance de A à Z.</p></div>
   </div></div>
 </div></div>
 
@@ -378,11 +379,11 @@ h3.sec{font-size:16px;margin:20px 0 6px}
   <a class="close" href="#fermer" aria-label="Fermer">×</a>
   <div class="mhead"><img src="src/tuile-plex.jpg" alt="" onerror="this.remove()"><div class="mt"><div class="sub">Expérience 3</div><h1 id="t-plex">Mon serveur Plex</h1><div class="meta"><span class="pill">Hobby</span><span class="pill">Serveur</span><span class="pill">Autonomie</span></div></div></div>
   <div class="mbody"><div class="flow">
-    <div class="card"><h3>Expérience</h3><p style="margin:0">J'ai créé mon propre serveur Plex pour regarder mes films et séries où que je sois. Il a fallu installer, configurer et faire fonctionner tout le système correctement.</p></div>
+    <div class="card"><h3>Expérience</h3><p style="margin:0">J'ai créé <strong>mon propre serveur Plex</strong> pour regarder mes films et séries où que je sois. Il a fallu installer, configurer et faire fonctionner tout le système correctement.</p></div>
     <div class="arr">→</div>
-    <div class="card"><h3>Apprentissage</h3><p style="margin:0">J'aime chercher par moi-même, tester des choses et trouver une solution quand quelque chose ne fonctionne pas.</p></div>
+    <div class="card"><h3>Apprentissage</h3><p style="margin:0">J'aime <strong>chercher par moi-même</strong>, tester des choses et trouver une solution quand quelque chose ne fonctionne pas.</p></div>
     <div class="arr">→</div>
-    <div class="card"><h3>Compétence</h3><p style="margin:0">Autonomie technique, installation et dépannage de services.</p></div>
+    <div class="card"><h3>Compétence</h3><p style="margin:0"><strong>Autonomie technique</strong>, installation et dépannage de services.</p></div>
   </div></div>
 </div></div>
 
